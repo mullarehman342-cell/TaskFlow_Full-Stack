@@ -30,8 +30,8 @@ Open http://127.0.0.1:5000
 | GET | /api/me | Current user |
 | GET | /api/tasks | List tasks |
 | POST | /api/tasks | Add task |
-| PUT | /api/tasks/<id> | Update task |
-| DELETE | /api/tasks/<id> | Delete task |
+| PUT | /api/tasks/{id} | Update task |
+| DELETE | /api/tasks/{id} | Delete task |
 
 POST, PUT and DELETE need `Content-Type: application/json`.
 
