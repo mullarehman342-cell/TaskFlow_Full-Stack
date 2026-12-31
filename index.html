@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <section id="auth" class="auth" hidden>
+    <div class="hero">
+      <h1>✦ TaskFlow</h1>
+      <p>Plan your day. Move tasks forward. Finish what matters.</p>
+    </div>
+    <form id="authForm" class="card">
+      <h2 id="authTitle">Welcome back</h2>
+      <input id="name" placeholder="Full name" maxlength="50" hidden>
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="password" type="password" placeholder="Password (min 6)" minlength="6" required>
+      <p id="authError" class="error"></p>
+      <button class="btn" id="authBtn">Log in</button>
+      <button type="button" class="link" id="switchBtn">New here? Create an account</button>
+    </form>
+  </section>
+
+  <main id="app" hidden>
+    <header>
+      <h1>✦ TaskFlow</h1>
+      <div>
+        <span id="hello"></span>
+        <button class="btn ghost" id="themeBtn" aria-label="Toggle theme">🌓</button>
+        <button class="btn ghost" id="logoutBtn">Log out</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat s1"><b id="total">0</b>Total</div>
+      <div class="stat s2"><b id="active">0</b>In progress</div>
+      <div class="stat s3"><b id="done">0</b>Completed</div>
+      <div class="stat s4"><b id="overdue">0</b>Overdue</div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <p id="percent" class="muted"></p>
+
+    <div class="toolbar">
+      <input id="search" placeholder="🔍 Search tasks...">
+      <select id="filter">
+        <option value="">All priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <button class="btn" id="newBtn">+ New task</button>
+    </div>
+
+    <div class="board">
+      <div class="column" data-status="todo"><h3>📝 To Do</h3><div class="list"></div></div>
+      <div class="column" data-status="doing"><h3>⚡ Doing</h3><div class="list"></div></div>
+      <div class="column" data-status="done"><h3>✅ Done</h3><div class="list"></div></div>
+    </div>
+  </main>
+
+  <dialog id="dialog">
+    <form id="taskForm">
+      <h2 id="formTitle">New task</h2>
+      <input id="title" placeholder="Task title" maxlength="100" required>
+      <textarea id="description" placeholder="Description (optional)" maxlength="500" rows="3"></textarea>
+      <label>Priority
+        <select id="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+      </label>
+      <label>Status
+        <select id="status"><option value="todo">To Do</option><option value="doing">Doing</option><option value="done">Done</option></select>
+      </label>
+      <label>Due date <input id="due" type="date"></label>
+      <p id="formError" class="error"></p>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
+        <button class="btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+:root{--bg:#f4f3ff;--card:#fff;--text:#1e1b4b;--muted:#6b7280;--line:#e4e2f7;--grad:linear-gradient(135deg,#6366f1,#a855f7,#ec4899)}
+body.dark{--bg:#0f0e1f;--card:#1b1a33;--text:#eeecff;--muted:#a5a3c2;--line:#2f2d52}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #8b5cf6}
+.btn{background:var(--grad);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #8b5cf655}
+.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.link{background:none;border:0;color:#8b5cf6;cursor:pointer;font:inherit}
+.error{color:#ef4444;font-size:14px;min-height:18px}
+.muted{color:var(--muted);font-size:14px}
+
+.auth{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;padding:40px;background:var(--grad)}
+.hero{color:#fff;text-align:center}
+.hero h1{font-size:56px}
+.hero p{font-size:20px;margin-top:12px}
+.card{background:var(--card);padding:36px;border-radius:24px;display:grid;gap:14px;width:100%;max-width:400px;box-shadow:0 25px 60px #0004;animation:rise .5s ease}
+
+main{max-width:1100px;margin:auto;padding:24px}
+header,header div,.toolbar,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:24px}
+header h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{padding:20px;border-radius:18px;color:#fff;font-weight:600}
+.stat b{display:block;font-size:34px}
+.s1{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.s2{background:linear-gradient(135deg,#b45309,#c2410c)}
+.s3{background:linear-gradient(135deg,#047857,#0f766e)}
+.s4{background:linear-gradient(135deg,#e11d48,#be185d)}
+.progress{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:20px 0 6px}
+#bar{height:100%;width:0;background:var(--grad);transition:width .5s}
+.toolbar{margin:20px 0}
+.toolbar input{flex:1;min-width:200px}
+.toolbar select{width:auto}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.column{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;min-height:260px}
+.column.over{border-color:#a855f7;border-style:dashed}
+.list{display:grid;gap:12px;margin-top:12px}
+.task{border:1px solid var(--line);border-left:6px solid #10b981;border-radius:14px;padding:14px;cursor:grab;overflow-wrap:anywhere;animation:rise .3s ease}
+.task.medium{border-left-color:#f59e0b}
+.task.high{border-left-color:#f43f5e}
+.task p{color:var(--muted);font-size:14px;margin:6px 0}
+.task small{display:block;color:var(--muted);margin-bottom:8px}
+.task small.late{color:#ef4444;font-weight:700}
+.task .actions{gap:6px}
+.task button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer}
+
+dialog{margin:auto;border:0;border-radius:20px;padding:28px;width:min(440px,92vw);background:var(--card);color:var(--text)}
+dialog::backdrop{background:#0008;backdrop-filter:blur(4px)}
+dialog form{display:grid;gap:12px}
+.actions{justify-content:flex-end}
+#toast{position:fixed;bottom:24px;right:24px;background:#1e1b4b;color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s}
+#toast.show{opacity:1}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:760px){.auth{grid-template-columns:1fr;justify-items:center;padding:20px}.hero h1{font-size:40px}.stats{grid-template-columns:1fr 1fr}.board{grid-template-columns:1fr}}
